@@ -43,8 +43,15 @@ if ($LASTEXITCODE -eq 0) {
 }
 
 docker volume create $Volume *> $null
-docker run -d --name $Container -p "${Port}:8000" -v "${Volume}:/app/db" --env-file .env --restart unless-stopped $Image | Out-Null
-if ($LASTEXITCODE -ne 0) { Write-Error 'docker run failed'; exit 1 }
+$runOutput = docker run -d --name $Container -p "${Port}:8000" -v "${Volume}:/app/db" --env-file .env --restart unless-stopped $Image 2>&1
+if ($LASTEXITCODE -ne 0) {
+    docker rm -f $Container *> $null
+    Write-Host "docker run failed: $runOutput"
+    if ("$runOutput" -match 'port is already allocated') {
+        Write-Host "Port $Port is in use by another program. Free it, or pick another port: .\scripts\start_windows.ps1 -Port 8001"
+    }
+    exit 1
+}
 
 Write-Host -NoNewline 'Waiting for FinAlly to become healthy'
 for ($i = 0; $i -lt 60; $i++) {
