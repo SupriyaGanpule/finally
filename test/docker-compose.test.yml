@@ -1,0 +1,40 @@
+# E2E test stack: app (LLM_MOCK=true, throwaway DB) + Playwright runner.
+#
+#   docker compose -f test/docker-compose.test.yml up --build --abort-on-container-exit --exit-code-from playwright
+#   docker compose -f test/docker-compose.test.yml down
+#
+# The database lives on a tmpfs, so every run starts from a fresh seeded DB.
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: finally-test
+    environment:
+      LLM_MOCK: "true"
+      MASSIVE_API_KEY: ""
+      OPENROUTER_API_KEY: "not-needed-in-mock-mode"
+    tmpfs:
+      - /app/db
+    # No host port: Playwright reaches the app at http://app:8000 on the compose network.
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4).status == 200 else 1)"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+
+  playwright:
+    image: mcr.microsoft.com/playwright:v1.55.0-noble
+    depends_on:
+      app:
+        condition: service_healthy
+    working_dir: /work
+    ipc: host
+    environment:
+      BASE_URL: http://app:8000
+      CI: "true"
+    volumes:
+      - ./:/work
+      - /work/node_modules   # keep host node_modules out of the Linux container
+    command: ["sh", "-c", "npm ci --no-audit --no-fund && npx playwright test"]

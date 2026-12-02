@@ -1,0 +1,27 @@
+# Keep the build context small and secret-free
+.git
+.github
+.claude
+.claude-plugin
+.env
+.env.*
+!.env.example
+**/node_modules
+**/.next
+frontend/out
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+**/.coverage
+**/htmlcov
+db/*.db
+db/*.db-*
+backend/db/*.db
+test
+planning
+independent-reviewer
+scripts
+*.md
+!backend/README.md

@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #0d1117;
+  color: #d6dde6;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image: radial-gradient(1200px 500px at 70% -10%, rgba(32, 157, 215, 0.06), transparent 60%);
+}
+
+@layer components {
+  .panel {
+    @apply overflow-hidden rounded-[3px] border border-line bg-bg-panel;
+  }
+  .panel-header {
+    @apply flex items-center justify-between border-b border-line px-3 py-[6px] text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-dim;
+  }
+  .field {
+    @apply rounded-[3px] border border-line bg-bg px-2 py-[5px] font-mono text-[12px] text-ink outline-none placeholder:text-ink-faint focus:border-primary;
+  }
+  .btn {
+    @apply rounded-[3px] px-3 py-[5px] text-[11px] font-semibold uppercase tracking-wider transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-primary/90 text-white hover:bg-primary;
+  }
+  .btn-submit {
+    @apply bg-secondary text-white hover:brightness-125;
+  }
+}
+
+/* Price flash: instant tint, fading out over ~500ms. */
+@keyframes flash-up {
+  from {
+    background-color: rgba(38, 194, 129, 0.45);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+@keyframes flash-down {
+  from {
+    background-color: rgba(239, 83, 80, 0.45);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+.flash-up {
+  animation: flash-up 500ms ease-out;
+  color: #5fe0a6;
+}
+.flash-down {
+  animation: flash-down 500ms ease-out;
+  color: #ff8a87;
+}
+.price-cell {
+  transition: color 500ms ease-out;
+}
+
+.typing-dot {
+  @apply inline-block h-1.5 w-1.5 rounded-full bg-accent;
+  animation: typing 900ms infinite ease-in-out;
+}
+@keyframes typing {
+  0%,
+  80%,
+  100% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #263040;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

@@ -8,14 +8,18 @@ __pycache__/
 
 # Distribution / packaging
 .Python
-build/
+/build/
+/backend/build/
 develop-eggs/
 dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+# anchored so frontend/src/lib etc. are NOT ignored
+/lib/
+/lib64/
+/backend/lib/
+/backend/lib64/
 parts/
 sdist/
 var/
@@ -211,3 +215,17 @@ db/*.db
 db/*.db-journal
 db/*.db-wal
 db/*.db-shm
+
+# Node / Next.js
+node_modules/
+.next/
+frontend/out/
+frontend/next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
+
+# Playwright / E2E artifacts
+test/test-results/
+test/playwright-report/
+test/blob-report/
+test/playwright/.cache/
